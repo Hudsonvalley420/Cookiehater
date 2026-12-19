@@ -1,0 +1,14 @@
+{
+  "name": "cookie-audit",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:20",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17"
+    }
+  },
+  "postCreateCommand": "npm install && npx playwright install chromium",
+  "forwardPorts": [
+    3001,
+    5173
+  ]
+}
