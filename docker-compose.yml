@@ -1,0 +1,21 @@
+services:
+  engine:
+    build:
+      context: .
+      dockerfile: apps/engine/Dockerfile
+    container_name: cookie-audit-engine
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - DB_PATH=/data/cookie-audit.db
+      - CORS_ORIGIN=*
+      - ALLOW_PRIVATE_IPS=false
+      # Optional default proxy (e.g. EU exit node)
+      # - DEFAULT_PROXY_URL=http://user:pass@eu-proxy:8080
+    volumes:
+      - cookie-audit-data:/data
+
+volumes:
+  cookie-audit-data:

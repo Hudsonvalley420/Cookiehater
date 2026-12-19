@@ -1,0 +1,19 @@
+{
+  "name": "cookie-audit",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/engine",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=packages/shared run build",
+    "build:engine": "npm --workspace=apps/engine run build",
+    "build:web": "npm --workspace=apps/web run build",
+    "build": "npm run build:shared && npm run build:engine && npm run build:web",
+    "dev:engine": "npm --workspace=apps/engine run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "mcp:stdio": "npm --workspace=apps/engine run mcp:stdio"
+  }
+}
